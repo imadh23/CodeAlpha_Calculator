@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Calc | Premium Calculator</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Main Calculator Card -->
+        <main class="calculator-card">
+            <!-- Header/Branding -->
+            <div class="calc-header">
+                <div class="logo">
+                    <i class="fa-solid fa-microchip logo-icon"></i>
+                    <span>Quantum<span>Calc</span></span>
+                </div>
+                <div class="header-actions">
+                    <button id="toggle-history" title="View History Log">
+                        <i class="fa-solid fa-history"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Screen Display Area -->
+            <div class="display-container">
+                <div class="expression-display" id="expression"></div>
+                <div class="result-display" id="display">0</div>
+            </div>
+
+            <!-- Keyboard Layout -->
+            <div class="keypad">
+                <!-- Row 1: Commands -->
+                <button class="btn btn-cmd" id="clear" data-key="Escape">AC</button>
+                <button class="btn btn-cmd" id="backspace" data-key="Backspace"><i class="fa-solid fa-delete-left"></i></button>
+                <button class="btn btn-cmd" data-op="percent" data-key="%">%</button>
+                <button class="btn btn-op" data-op="divide" data-key="/">&divide;</button>
+
+                <!-- Row 2: Sci / Numbers -->
+                <button class="btn btn-sci" data-op="sqrt" data-key="s">&radic;</button>
+                <button class="btn btn-num" data-key="7">7</button>
+                <button class="btn btn-num" data-key="8">8</button>
+                <button class="btn btn-num" data-key="9">9</button>
+                <button class="btn btn-op" data-op="multiply" data-key="*">&times;</button>
+
+                <!-- Row 3: Sci / Numbers -->
+                <button class="btn btn-sci" data-op="square" data-key="q">x&sup2;</button>
+                <button class="btn btn-num" data-key="4">4</button>
+                <button class="btn btn-num" data-key="5">5</button>
+                <button class="btn btn-num" data-key="6">6</button>
+                <button class="btn btn-op" data-op="subtract" data-key="-">&minus;</button>
+
+                <!-- Row 4: Sci / Numbers -->
+                <button class="btn btn-sci" data-op="toggle-sign" data-key="t">&plusmn;</button>
+                <button class="btn btn-num" data-key="1">1</button>
+                <button class="btn btn-num" data-key="2">2</button>
+                <button class="btn btn-num" data-key="3">3</button>
+                <button class="btn btn-op" data-op="add" data-key="+">&plus;</button>
+
+                <!-- Row 5: Large Zero / Dot / Equals -->
+                <button class="btn btn-sci" id="calc-theme" title="Switch Theme"><i class="fa-solid fa-circle-half-stroke"></i></button>
+                <button class="btn btn-num" data-key="0">0</button>
+                <button class="btn btn-num" data-key=".">.</button>
+                <button class="btn btn-equals" id="equals" data-key="Enter">=</button>
+            </div>
+        </main>
+
+        <!-- History Log Drawer -->
+        <aside class="history-drawer" id="history-drawer">
+            <div class="drawer-header">
+                <h3>Calculation History</h3>
+                <button class="clear-history-btn" id="clear-history" title="Clear all history">
+                    <i class="fa-solid fa-trash-can"></i>
+                </button>
+            </div>
+            <div class="history-list" id="history-list">
+                <div class="empty-history">
+                    <i class="fa-regular fa-clock"></i>
+                    <p>No history yet</p>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Script file -->
+    <script src="script.js"></script>
+</body>
+</html>
